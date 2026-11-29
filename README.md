@@ -6,6 +6,8 @@ CareerOS is an AI-powered career development platform that helps students discov
 
 It integrates career intelligence, adaptive learning, mentorship, project-based skill evaluation and opportunity tracking into one connected ecosystem.
 
+Screen Recording link:-https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F1LlIetsEVQpnozdYbW1zSPgI9991hYy1N&data=05%7C02%7Cmonikagcit124%40gst.sies.edu.in%7Ca3cea5b4a0904057065a08df4e26bacc%7C405ddc34d66046e5b52dbfd0be156bb5%7C0%7C0%7C639315600380149623%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=5U3PaIoqusVZs%2FmGtg8sKDbJGug6kVTnycdpm%2FWZaPw%3D&reserved=0
+
 ## Features
 
 ### 1. Career Intelligence
