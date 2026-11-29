@@ -1,51 +1,196 @@
 # CareerOS
+# CareerOS
+### Discover your path. Develop your skills. Prove your potential.
 
-**Discover your path. Develop your skills. Prove your potential.**
+CareerOS is an AI-powered career development platform that helps students discover suitable career paths, assess skills, build personalized roadmaps, connect with mentors, demonstrate practical skills and explore job/internship opportunities.
 
-CareerOS is an AI-powered career development SaaS platform built with React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Recharts, and Supabase (Auth, PostgreSQL with RLS, Edge Functions).
+It integrates career intelligence, adaptive learning, mentorship, project-based skill evaluation and opportunity tracking into one connected ecosystem.
 
-## Implemented Modules
+## Features
 
-- **Landing Page & Auth**: Public marketing page, role-based Sign Up / Sign In / Forgot Password, protected routes, and Demo Mode fallback when Supabase credentials are not set.
-- **Student & Mentor Onboarding**: Multi-step guided onboarding for Students (basic info, career interests, skills, links/experience, preferences) and Mentors (professional profile, expertise, links, session pricing & availability).
-- **Module 1 — Career Intelligence (`/student/career-intelligence`)**:
-  - **Career Discovery**: Explainable career recommendations, compatibility scores, side-by-side comparison (up to 3 roles), and target career selection.
-  - **Adaptive Skill Assessment**: Timed career-specific MCQ, scenario, conceptual, and coding assessments with scoring, feedback, strengths/weaknesses, history, retakes, and `assessment_verified` skill updates.
-  - **Skill-Gap Analysis**: Compares `self_reported`, `assessment_verified`, and `project_evidenced` skills against target role benchmarks with priority actions and Recharts visualization.
-  - **Job Description Analyzer**: Paste JD text or attempt URL extraction (with graceful fallback), extract required/preferred skills, compute match %, and apply roadmap modifications.
-- **Module 2 — AI Career Roadmap (`/student/roadmap`)**:
-  - **Three-Level Hierarchy**: Overall Career Roadmap → Weekly Learning Roadmap → Individual Tasks & Milestones.
-  - **Interactive Workspace**: Visual phase timeline, expandable weeks, task filters (`all`, `upcoming`, `overdue`, `completed`), persistent task progress, evidence attachment, notes, skill coverage chart, and unverified resource labeling.
-  - **Adaptive Roadmap Engine**: Propose and accept modifications from assessments, analyzed JDs, availability changes, or mentor feedback while preserving completed progress.
-- **Additional Student & Mentor Portals**: `StudentDashboard`, `MentorMatch`, `CareerProofLab`, `OpportunityHub`, `Progress`, `ProfilePage`, `MentorDashboard`, `MentorProfilePage`, `Requests`, `Sessions`, `Availability`, `Students`, and `Settings`.
+### 1. Career Intelligence
+- AI-assisted career discovery and explainable recommendations.
+- Career compatibility scores and role comparison.
+- Adaptive career-specific assessments with scoring, feedback and retakes.
+- Skill-gap analysis using self-reported, assessment-verified and project-evidenced skills.
+- Job description analysis, skill extraction and match scoring.
 
-## Database Schema
+### 2. AI Career Roadmap
+- Personalized career roadmaps with phases, weekly plans, tasks and milestones.
+- Interactive timelines and task tracking.
+- Notes, evidence attachments and skill coverage visualization.
+- Adaptive roadmap updates based on assessments, skill gaps, job descriptions, availability and mentor feedback.
 
-SQL migrations are located in `supabase/migrations/`:
-1. `001_initial_schema.sql`: `profiles`, `student_profiles`, `mentor_profiles`, `skills`, `profile_skills`, `career_interests`, `projects`, `experience`, `certifications`, `mentor_availability`.
-2. `002_career_intelligence_and_roadmap.sql`: `career_recommendations`, `career_assessments`, `assessment_questions`, `assessment_answers`, `assessment_results`, `skill_gap_analyses`, `analyzed_job_descriptions`, `roadmaps`, `roadmap_phases`, `roadmap_weeks`, `roadmap_tasks`, `roadmap_milestones`, `task_progress`, `roadmap_notes`.
+### 3. MentorMatch
+- Mentor discovery and filtering by domain, skills, experience, topics, pricing and availability.
+- AI-powered mentor recommendations with match explanations.
+- Detailed mentor profiles and portfolio links.
+- Booking requests, session management and availability tracking.
+- Student and mentor dashboards with booking statuses, notes and session management.
 
-All tables enforce UUID primary keys, foreign-key relationships, indexes, `updated_at` triggers, and Supabase Row Level Security (RLS).
+### 4. Career Proof Lab
+- Career-relevant challenges across coding, AI/ML, data analysis, web development, UI/UX, cloud, cybersecurity and problem-solving.
+- AI-generated personalized challenges with requirements, deliverables and rubrics.
+- Project submissions through links, text, code and supported files.
+- AI-assisted evaluation with scores, feedback, strengths, weaknesses and improvements.
+- Submission history, retries and evidence-backed skill tracking.
+- Roadmap-linked challenges and submissions.
 
-## Setup Instructions
+### 5. Opportunity Hub
+- Job and internship discovery with filters.
+- Personalized opportunity matching using profile, skills, assessments, roadmap and projects.
+- Matched/missing skills and transparent match explanations.
+- Opportunity details and original application links.
+- Application tracker with statuses, notes, deadlines, interview dates and Kanban/list views.
+- Clearly labelled demo data and user-submitted opportunities.
 
-1. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+### 6. Career Progress Dashboard
+- Personalized career overview and readiness estimate.
+- Roadmap and weekly progress.
+- Skills, projects and portfolio evidence.
+- Mentorship sessions and requests.
+- Saved opportunities, applications, interviews and offers.
+- Activity timeline across modules.
+- Dynamic next-best-action recommendations based on actual progress.
 
-2. **Run locally (Demo Mode works out of the box)**:
-   ```bash
-   npm run dev
-   ```
-   Click **Sign in** → **Demo Student** or **Demo Mentor** to explore the full platform with local browser persistence.
+## Tech Stack
 
-3. **Connect Supabase & Live Gemini AI (Production)**:
-   - Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-   - Run the SQL migrations in `supabase/migrations/` in your Supabase SQL Editor (or `supabase db push`).
-   - Deploy the AI Edge Function and set your Gemini API key securely on the server:
-     ```bash
-     supabase secrets set GEMINI_API_KEY=your_gemini_key GEMINI_MODEL=gemini-2.0-flash
-     supabase functions deploy careeros-ai
-     ```
+| Technology | Purpose |
+|---|---|
+| React | Frontend |
+| TypeScript | Type safety |
+| Vite | Development and build tooling |
+| Tailwind CSS | Styling |
+| shadcn/ui | UI components |
+| Recharts | Visualizations |
+| Supabase Auth | Authentication |
+| PostgreSQL | Database |
+| Supabase RLS | Access control |
+| Supabase Edge Functions | Backend AI workflows |
 
+## Architecture
+
+CareerOS connects its modules through shared user profiles, skill evidence, roadmap progress, submissions, mentorship and opportunity data.
+
+```text
+Profile
+   ↓
+Career Intelligence & Assessment
+   ↓
+Skill-Gap Analysis
+   ↓
+AI Career Roadmap
+   ↓
+MentorMatch ↔ Career Proof Lab
+   ↓
+Opportunity Hub
+   ↓
+Career Progress Dashboard
+```
+
+## Project Structure
+
+```text
+CareerOS/
+├── src/
+│   ├── components/
+│   ├── contexts/
+│   ├── lib/
+│   ├── pages/
+│   ├── services/
+│   ├── types/
+│   └── main.tsx
+├── supabase/
+│   ├── functions/
+│   └── migrations/
+├── .env.example
+├── package.json
+└── README.md
+```
+
+## Setup & Installation
+
+**Prerequisites:** Node.js, npm, Git and a Supabase account.
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/monika-a-git/CareerOS.git
+cd CareerOS
+```
+
+**2. Install dependencies**
+
+```bash
+npm install
+```
+
+**3. Configure environment variables**
+
+Create a `.env` file in the project root:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_public_key
+```
+
+**4. Configure Supabase**
+
+- Create a Supabase project.
+- Configure authentication and database.
+- Run SQL migrations from `supabase/migrations/` in order.
+- Verify RLS policies and permissions.
+
+**5. Start the development server**
+
+```bash
+npm run dev
+```
+
+**6. Production build**
+
+```bash
+npm run build
+```
+
+## Security & Data Integrity
+
+- Supabase authentication and protected routes.
+- Student and mentor role-based experiences.
+- PostgreSQL Row Level Security.
+- Ownership-based access control.
+- Secure environment configuration.
+- Protected AI workflows.
+- Separate self-reported, assessment-verified and project-evidenced skills.
+- Evaluations provide feedback, not certification.
+
+## Demo Mode
+
+CareerOS supports Demo Mode when Supabase credentials are unavailable. Demo behavior and persistence may differ from backend-connected functionality. Demo data is not live opportunity data or verified skill evidence.
+
+## Limitations
+
+- AI features depend on configured models and infrastructure.
+- External URL extraction may be restricted.
+- Opportunity sources depend on configured integrations or user submissions.
+- AI evaluation is not formal certification.
+- Payment processing is not included unless separately configured.
+
+## Demo Flow
+
+1. Signup and onboarding.
+2. Career discovery and assessment.
+3. Skill-gap analysis and roadmap.
+4. Mentor discovery and booking.
+5. Challenge generation and project evaluation.
+6. Opportunity matching and application tracking.
+7. Career progress dashboard.
+
+## Author
+
+**Monika Choudhary**  
+Information Technology Undergraduate | AI/ML & Software Development
+
+---
+
+**CareerOS — Discover your path. Develop your skills. Prove your potential.**
